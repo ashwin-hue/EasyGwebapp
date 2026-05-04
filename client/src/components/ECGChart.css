@@ -1,0 +1,130 @@
+.ecg-chart-wrapper {
+  background: linear-gradient(160deg, rgba(18, 52, 59, 0.96), rgba(10, 34, 40, 0.98));
+  border-radius: 24px;
+  padding: 20px 24px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(18, 52, 59, 0.3), inset 0 1px 0 rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.ecg-chart-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 29px,
+    rgba(213,92,47,0.06) 29px,
+    rgba(213,92,47,0.06) 30px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 29px,
+    rgba(213,92,47,0.06) 29px,
+    rgba(213,92,47,0.06) 30px
+  );
+  pointer-events: none;
+}
+
+.ecg-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.ecg-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ecg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d55c2f;
+  box-shadow: 0 0 8px rgba(213,92,47,0.8);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.8); }
+}
+
+.ecg-bpm {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.ecg-bpm strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.bpm-heart {
+  color: #d55c2f;
+  font-size: 1.1rem;
+  animation: heartbeat 0.8s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+}
+
+.ecg-bpm span:not(.bpm-heart) {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ecg-status {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.ecg-status.live {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.ecg-status.paused {
+  color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.ecg-canvas {
+  position: relative;
+  z-index: 1;
+}
+
+.ecg-grid-lines {
+  display: none;
+}

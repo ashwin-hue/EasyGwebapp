@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Login.css";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
@@ -215,6 +216,7 @@ function renderField(question, value, onChange) {
 }
 
 function Login() {
+  const navigate = useNavigate();
   const [activePanel, setActivePanel] = useState("signup");
   const [signupStep, setSignupStep] = useState(0);
   const [loginData, setLoginData] = useState(initialLoginData);
@@ -602,9 +604,18 @@ function Login() {
                 ))}
               </div>
 
-              <button type="button" className="secondary-cta" onClick={handleLogout}>
-                Log out
-              </button>
+              <div className="hero-actions" style={{ marginTop: 0 }}>
+                <button 
+                  type="button" 
+                  className="primary-cta" 
+                  onClick={() => navigate("/ecg", { state: { user: currentUser } })}
+                >
+                  Go to ECG Monitor
+                </button>
+                <button type="button" className="secondary-cta" onClick={handleLogout}>
+                  Log out
+                </button>
+              </div>
             </div>
           ) : (
             <>

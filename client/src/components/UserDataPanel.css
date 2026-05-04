@@ -1,0 +1,50 @@
+.user-data-panel {
+  background: rgba(255, 252, 248, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 24px;
+  backdrop-filter: blur(22px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.user-data-panel h3 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #1f2430;
+}
+
+.user-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.user-data-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(31, 36, 48, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-data-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #5d6471;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.user-data-value {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f2430;
+}

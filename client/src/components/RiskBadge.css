@@ -1,0 +1,57 @@
+.risk-badge-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.badge-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: badge-pulse 1.5s ease-in-out infinite;
+}
+
+.badge-high {
+  background: rgba(212, 61, 61, 0.12);
+  color: #c73030;
+  border-color: rgba(212, 61, 61, 0.25);
+}
+
+.badge-high .badge-dot {
+  background: #c73030;
+  box-shadow: 0 0 8px rgba(212, 61, 61, 0.8);
+}
+
+.badge-moderate {
+  background: rgba(235, 180, 52, 0.12);
+  color: #bfa028;
+  border-color: rgba(235, 180, 52, 0.25);
+}
+
+.badge-moderate .badge-dot {
+  background: #bfa028;
+  box-shadow: 0 0 8px rgba(235, 180, 52, 0.8);
+}
+
+.badge-low {
+  background: rgba(74, 222, 128, 0.12);
+  color: #3cb86b;
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+.badge-low .badge-dot {
+  background: #3cb86b;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+}
+
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.8); opacity: 0.6; }
+}

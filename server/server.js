@@ -1,16 +1,23 @@
+require('dotenv').config();
 const express = require("express")
 const mongoose = require("mongoose")
 const cors = require("cors")
 const dotenv = require("dotenv")
+const dns = require("dns")
+
+dns.setServers(["8.8.8.8", "8.8.4.4"])
 
 dotenv.config()
 
 const app = express()
 const PORT = process.env.PORT || 5000
 const DB_NAME = process.env.DB_NAME || "saveetha_hackathon"
-const MONGO_URI =
-  process.env.MONGO_URI ||
-  "mongodb+srv://easygadmin:admin123@easyg.kkp1a7a.mongodb.net/?retryWrites=true&w=majority"
+const MONGO_URI = process.env.MONGO_URI
+
+if (!MONGO_URI) {
+  console.error("FATAL ERROR: MONGO_URI is not defined in .env file.");
+  process.exit(1);
+}
 
 app.use(cors())
 app.use(express.json())
@@ -198,6 +205,49 @@ app.post("/api/login", async (req, res) => {
     return res.status(500).json({ message: "Unable to log in.", error: error.message })
   }
 })
+
+// ============================================
+// AI PREDICTION PROXY (NODE -> FASTAPI)
+// ============================================
+app.post("/api/predict", async (req, res) => {
+  try {
+    const payload = req.body;
+    
+    // The frontend sends data to Node, Node forwards it directly to FastAPI running on port 8000
+    const FASTAPI_URL = process.env.FASTAPI_URL || "http://127.0.0.1:8000/predict";
+
+    const response = await fetch(FASTAPI_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("❌ FastAPI Error Response:", errorText);
+      throw new Error(`FastAPI responded with status: ${response.status}`);
+    }
+
+    const predictionData = await response.json();
+    console.log("✅ Received prediction from FastAPI");
+    
+    return res.json(predictionData);
+  } catch (error) {
+    console.error("❌ FastAPI Connection Failed:", error.message);
+    
+    // Stub response format mapped to Dashboard expectations so frontend doesn't crash completely
+    return res.status(503).json({
+      message: "FastAPI ML Server is offline or unreachable.",
+      error: error.message,
+      risk_score: 0,
+      risk_level: "Unknown",
+      has_disease: 0,
+      condition: "Error: ML Service Offline",
+      reasons: ["Ensure your Python FastAPI server is running on port 8000 and loading the .pkl file."]
+    });
+  }
+});
+
 
 
 // POST endpoint to receive ESP32 data

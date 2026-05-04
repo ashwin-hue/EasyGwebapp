@@ -1,0 +1,151 @@
+.dashboard-page {
+  display: block;
+  overflow: auto;
+}
+
+.dashboard-content-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 32px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.banner-icon {
+  font-size: 2.4rem;
+}
+
+.banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banner-copy strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.banner-copy span {
+  font-size: 1.05rem;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.banner-warning {
+  background: linear-gradient(135deg, rgba(212, 61, 61, 0.9), rgba(199, 48, 48, 0.96));
+  color: #fff;
+  box-shadow: 0 16px 40px rgba(212, 61, 61, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.banner-safe {
+  background: linear-gradient(135deg, rgba(56, 178, 102, 0.9), rgba(46, 148, 85, 0.96));
+  color: #fff;
+  box-shadow: 0 16px 40px rgba(56, 178, 102, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.main-dash-grid {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.dash-col-left,
+.dash-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.risk-overview-panel {
+  background: var(--landing-surface);
+  border-radius: 32px;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: var(--landing-shadow);
+  backdrop-filter: blur(22px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.overview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.condition-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.condition-wrap h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1f2430;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.gauge-container-inner {
+  margin: 20px 0;
+}
+
+.risk-summary {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(31, 36, 48, 0.05);
+}
+
+.risk-summary p {
+  margin: 0;
+  color: #5d6471;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.medical-disclaimer {
+  background: rgba(31, 36, 48, 0.04);
+  padding: 32px;
+  border-radius: 24px;
+  border: 1px dashed rgba(31, 36, 48, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.medical-disclaimer .panel-kicker-small {
+  color: #5d6471;
+}
+
+.disclaimer-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #5d6471;
+  line-height: 1.7;
+}
+
+@media (max-width: 960px) {
+  .main-dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
